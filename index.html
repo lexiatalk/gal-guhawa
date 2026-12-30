@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>ගල් ගුහාව</title>
+<meta name="description" content="කසුන් එක්ක කැලේට ගිහින් නෙත්මිව බේරගන්න. කොටස් 5ක සිංහල 3D කතා ගේම් එකක්. Install කරන්න ඕන නෑ, phone එකෙන් හරි PC එකෙන් හරි play කරන්න.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://lexiatalk.github.io/gal-guhawa/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lexiatalk.github.io/gal-guhawa/">
+<meta property="og:title" content="ගල් ගුහාව: සිංහල 3D කතා ගේම් එක">
+<meta property="og:description" content="කසුන් එක්ක කැලේට ගිහින් නෙත්මිව බේරගන්න. කොටස් 5ක සිංහල 3D කතා ගේම් එකක්. Install කරන්න ඕන නෑ, phone එකෙන් හරි PC එකෙන් හරි play කරන්න.">
+<meta property="og:image" content="https://lexiatalk.github.io/gal-guhawa/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700;800&family=Noto+Sans+Sinhala:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--life:#7fb457;--breath:#e6cf8c;--ink:#f4eee0;--dim:#c3bfae;--glass:rgba(12,16,11,.58);--fire:#f2a33c;--onfire:#231203;--blood:#d9563f;--food:#9db653;--line:rgba(244,238,224,.22)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0b0f0c;color:var(--ink);font:16px/1.55 "Noto Sans Sinhala",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#app{position:fixed;inset:0;pointer-events:none}
+#app button,#sub,#joy{pointer-events:auto}
+button{font:600 15px/1.2 "Noto Sans Sinhala",system-ui,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:0 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.big{background:var(--fire);border-color:transparent;color:var(--onfire);font-size:17px;min-height:54px;padding:0 26px}
+.big.alt{background:var(--glass);color:var(--ink);border-color:var(--line)}
+/* bars and mission */
+#hud{position:absolute;left:max(22px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top));width:min(330px,calc(100vw - 190px));display:grid;gap:8px;transition:opacity .4s;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+#rad{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:248px;transition:opacity .4s;pointer-events:auto;cursor:pointer}
+#mm{display:block;width:100%;height:156px;border-radius:10px 10px 0 0;border:2px solid rgba(9,12,7,.82);border-bottom:0;background:#28331f}
+#bars{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;border-radius:0 0 10px 10px;background:rgba(9,12,7,.82)}
+#bars i{display:block;height:9px;border-radius:2px;background:rgba(127,180,87,.24);overflow:hidden} #bars b{display:block;height:100%;transform-origin:0 50%;background:var(--life)} #b_st{background:rgba(230,207,140,.20)!important} #b_st b{background:var(--breath)}
+#b_hp.low{background:rgba(217,86,63,.34)} #b_hp.low b{background:var(--blood)} #b_st.low b{background:#a08a55}
+#goal{margin:0;font-weight:600;font-size:16px;line-height:1.4} #goal:empty{display:none}
+#bag{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0;padding:0;list-style:none;font-size:13px;line-height:1.3}
+#bag li{background:var(--glass);border-radius:8px;padding:4px 8px;color:var(--dim)} #bag b{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:3px}
+#bag li.ok{background:rgba(74,96,34,.72);color:var(--ink)} #bag li.hit{animation:hit .5s} @keyframes hit{30%{background:var(--fire);color:var(--onfire)}}
+#night{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+#night i{display:block;height:9px;border-radius:5px;background:rgba(0,0,0,.45);border:1px solid var(--line);overflow:hidden} #fuel{display:block;height:100%;background:var(--fire);transform-origin:0 50%} #night.low i{border-color:var(--blood)} #night.low #fuel{background:var(--blood)}
+#top{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px} #top button{width:48px;padding:0;display:grid;place-items:center;position:relative} #packn{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;background:var(--fire);color:var(--onfire);font:700 12px/20px system-ui,sans-serif} #packn:empty{display:none} #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} #snd[aria-pressed=true] .w{display:none} #snd[aria-pressed=false] .x{display:none}
+/* hands */
+#joy{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(28px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;touch-action:none;background:radial-gradient(circle,rgba(12,16,11,.18) 40%,rgba(12,16,11,.5));border:1.5px solid var(--line)} #joy.on{border-color:var(--fire)}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(244,238,224,.78);pointer-events:none} #joy.on #knob{background:var(--fire)}
+#btns{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:end}
+#act,#eat,#jump,#kick,#guard,#sapb,#snk,#stone{visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s} #snk,#stone,#sapb,#jump,#kick,#guard,#eat{display:none} #snk.on,#stone.on,#sapb.on,#jump.on,#kick.on,#guard.on,#eat.on{display:block} #act.on,#eat.on,#jump.on,#kick.on,#guard.on,#sapb.on,#snk.on,#stone.on{visibility:visible;opacity:1;transform:none}
+#act{background:var(--fire);color:var(--onfire);border-color:transparent;min-height:62px;font-size:17px;padding:0 20px;max-width:46vw}
+#jump{min-height:62px;font-size:16px;border-color:var(--fire)} #jump.now{background:var(--ink);color:#14180f;transform:scale(1.12)}
+kbd{display:none;font:600 12px/1 system-ui,sans-serif;margin-left:8px;padding:3px 6px;border-radius:5px;background:rgba(244,238,224,.18)} .pc kbd{display:inline-block} .pc #joy{display:none} .pc #c{cursor:default} .pc #btns{gap:8px} .pc #act,.pc #jump{min-height:52px;font-size:16px}
+#foe{position:absolute;left:50%;top:max(96px,14vh);transform:translateX(-50%);width:min(280px,64vw);text-align:center;font-size:14px;font-weight:600;text-shadow:0 0 3px #000,0 1px 5px #000} #foe i{display:block;height:10px;margin-top:4px;border-radius:5px;background:rgba(0,0,0,.5);border:1px solid var(--line);overflow:hidden} #foe.hit i{animation:fh .45s} @keyframes fh{25%{box-shadow:0 0 0 4px var(--fire);transform:scale(1.07)}} #foeb{display:block;height:100%;background:var(--blood);transform-origin:0 50%}
+#aw{} .aw{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .2s;font-style:normal} .aw.on{opacity:1} .aw b{position:absolute;left:-17px;top:-40px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 20px/1 system-ui,sans-serif;color:var(--ink);text-shadow:0 0 4px #000,0 0 4px #000;background:radial-gradient(circle,rgba(8,11,8,.88) 58%,transparent 60%),conic-gradient(var(--fire) var(--k,0%),rgba(244,238,224,.28) 0)} .aw.hot b{background:radial-gradient(circle,var(--blood) 58%,transparent 60%),conic-gradient(var(--blood) 100%,transparent 0)}
+#threat{position:absolute;left:50%;top:46%;width:0;height:0;opacity:0;transition:opacity .3s} #threat i{position:absolute;left:-46px;top:calc(-1*min(35vh,42vw));width:92px;height:26px;background:radial-gradient(ellipse at 50% 100%,rgba(242,163,60,.95),rgba(242,163,60,0) 68%);clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)} #threat.on{opacity:.85} #threat.hot i{background:var(--blood)} #threat.hot{opacity:1}
+#warn{position:absolute;left:50%;top:27%;transform:translateX(-50%) scale(.9);font:800 38px/1.2 "Abhaya Libre","Noto Sans Sinhala",serif;color:var(--ink);text-shadow:0 0 6px #000,0 2px 14px #000;opacity:0;transition:opacity .12s,transform .12s} #warn.on{opacity:1;transform:translateX(-50%)}
+#run[aria-pressed=true],#snk[aria-pressed=true]{background:var(--ink);color:#14180f}
+#mark{position:absolute;left:0;top:0;opacity:0;transition:opacity .25s;font-size:13px;font-weight:600;text-shadow:0 1px 4px #000;white-space:nowrap} #mark.on{opacity:1} #mark span{position:absolute;transform:translate(-50%,-100%);padding-bottom:7px} #mark::before{content:"";position:absolute;width:10px;height:10px;margin:-5px;background:var(--fire);transform:rotate(45deg);box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+#note{position:absolute;left:50%;top:25%;transform:translate(-50%,8px);width:max-content;max-width:min(340px,calc(100vw - 40px));margin:0;padding:9px 15px;border-radius:12px;background:var(--glass);text-align:center;font-size:15px;opacity:0;transition:opacity .3s,transform .3s} #note.on{opacity:1;transform:translate(-50%,0)}
+/* story */
+#sub{position:absolute;left:0;right:0;bottom:0;padding:54px 24px max(34px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(5,8,5,.86) 46%);opacity:0;visibility:hidden;transition:opacity .3s;text-align:center;cursor:pointer} #sub.on{opacity:1;visibility:visible} .nosub #sub{background:none} .nosub #sub>*{opacity:0}
+#who{display:block;color:var(--fire);font-weight:600;font-size:14px} #line{margin:2px auto 10px;max-width:30em;font-size:18px;line-height:1.6;text-wrap:balance;min-height:3.2em} #tap{color:var(--dim);font-size:13px}
+#app::before,#app::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#050705;transform:scaleY(0);transition:transform .45s} #app::before{top:0;transform-origin:50% 0} #app::after{bottom:0;transform-origin:50% 100%} #app.cine[data-mode=talk]::before{transform:none}
+#app:not([data-mode=play]) :is(#hud,#rad,#top,#joy,#btns,#mark,#foe,#warn,#threat,.aw){opacity:0;visibility:hidden} #app[data-mode=spark] #hud{opacity:1;visibility:visible}
+#hud.dim~#rad,#hud.dim~#top{opacity:0;visibility:hidden}
+/* flint */
+#spark{position:absolute;left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(340px,calc(100vw - 36px));display:none;gap:14px;justify-items:center;text-align:center} #app[data-mode=spark] #spark{display:grid}
+#hint{margin:0;font-weight:600;text-shadow:0 1px 4px #000} #rail{position:relative;width:100%;height:26px;border-radius:13px;background:rgba(5,8,5,.66);border:1px solid var(--line);overflow:hidden} #zone{position:absolute;top:0;bottom:0;background:var(--fire)} #needle{position:absolute;top:-1px;bottom:-1px;width:5px;margin-left:-2.5px;background:var(--ink);box-shadow:0 0 0 1.5px #000}
+#dots{display:flex;gap:8px} #dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)} #dots i.on{background:var(--fire);border-color:var(--fire)} #strike{width:100%;min-height:72px;font-size:20px;touch-action:none}
+#red{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 35%,rgba(150,22,8,.75));opacity:0} #red.on{animation:red .8s} @keyframes red{12%{opacity:1}100%{opacity:0}}
+/* map, bag, settings: the game waits behind them */
+.ov{position:absolute;inset:0;pointer-events:auto;background:rgba(7,10,6,.80);display:grid;grid-template-rows:auto minmax(0,1fr);opacity:1} .ovh{display:flex;align-items:center;gap:14px;padding:max(14px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))} .ovh h2{margin:0;font:800 30px/1.15 "Abhaya Libre","Noto Sans Sinhala",serif} .ovh p{margin:0;color:var(--dim);flex:1;font-size:15px} .ovh button{margin-left:auto;white-space:nowrap}
+#bm{display:block;width:100%;height:100%;touch-action:none}
+#items{align-content:start;grid-auto-rows:max-content;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;padding:6px 20px 28px;max-width:940px;width:100%;margin:0 auto} #items:empty::after{content:"බෑග් එකේ තාම මුකුත් නැහැ";color:var(--dim)}
+.it{display:grid;gap:2px;justify-items:center;text-align:center;padding:12px 10px;border-radius:12px;background:rgba(244,238,224,.07);border:1px solid rgba(244,238,224,.12);color:var(--ink);font-size:14px;min-height:0;height:auto} .it img{width:96px;height:96px} .it b{font-weight:600;font-size:15px} .it span{color:var(--dim);font-size:13px} button.it{border-color:rgba(242,163,60,.55)} button.it span{color:var(--fire)}
+#opts{align-content:start;overflow:auto;padding:4px 20px 30px;display:grid;gap:22px;max-width:640px;width:100%;margin:0 auto} #opts h3{margin:0 0 8px;font-size:16px;font-weight:600} #opts p{margin:8px 0 0;color:var(--dim);font-size:14px} .seg{display:flex;flex-wrap:wrap;gap:8px} .seg button[aria-pressed=true]{background:var(--ink);color:#14180f} #opts{scrollbar-width:thin;scrollbar-color:rgba(244,238,224,.34) transparent} .br{display:none} #app[data-mode=pause] #sub{opacity:0;visibility:hidden} #fps{position:absolute;left:12px;top:10px;z-index:5;font:600 13px/1.4 system-ui,sans-serif;color:#eef2e6;background:rgba(8,11,8,.55);padding:4px 9px;border-radius:7px;pointer-events:none;font-variant-numeric:tabular-nums} #keys,#padk{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0} #keys dt,#padk dt{font:600 13px/1.6 system-ui,sans-serif;color:var(--ink)} #keys dd,#padk dd{margin:0;color:var(--dim)} html:not(.pc) .kb{display:none}
+/* title, end */
+.page{position:absolute;inset:0;display:grid;align-content:end;justify-items:start;gap:14px;padding:24px max(26px,env(safe-area-inset-right)) max(46px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left));background:linear-gradient(rgba(5,8,5,.0) 30%,rgba(5,8,5,.86))}
+.page h1,.page h2{margin:0;font-family:"Abhaya Libre","Noto Sans Sinhala",serif;font-weight:800;line-height:1.12;text-wrap:balance} .page h1{font-size:clamp(54px,17vw,92px)} .page h2{font-size:clamp(34px,10vw,52px)}
+.page p{margin:0;max-width:34em;color:var(--dim)} .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#load{position:fixed;inset:0;display:grid;align-content:end;justify-items:start;gap:12px;background:linear-gradient(rgba(5,8,5,.12) 30%,rgba(5,8,5,.9)),url(data/first.webp) 50% 50%/cover no-repeat #0b0f0c;transition:opacity .9s;padding:24px max(26px,env(safe-area-inset-right)) max(52px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left))} #load h1{margin:0;font:800 clamp(54px,17vw,92px)/1.12 "Abhaya Libre","Noto Sans Sinhala",serif} #load.off{opacity:0;pointer-events:none} #load b{font-size:18px;font-weight:600} #track{width:min(340px,70vw);height:6px;border-radius:3px;background:rgba(244,238,224,.24);overflow:hidden} #fill{height:100%;width:0;background:var(--fire)} #pct{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (hover:none),(max-width:760px){#rad{bottom:auto;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:122px} #mm{height:104px} #bars{padding:4px;gap:3px} #bars i{height:8px} #hud{left:calc(max(12px,env(safe-area-inset-left)) + 134px);top:max(68px,calc(env(safe-area-inset-top) + 56px));width:min(300px,calc(100vw - 158px))} #goal{font-size:15px}}
+#app:has(.ov:not([hidden])) #note{opacity:0!important}
+@media (min-width:900px) and (min-height:481px){.br{display:block;flex-basis:100%;height:0} #title,#load{padding-left:max(48px,5vw);padding-bottom:max(46px,6vh)} #title{background:linear-gradient(90deg,rgba(5,8,5,.80),rgba(5,8,5,.34) 42%,rgba(5,8,5,0) 68%),linear-gradient(rgba(5,8,5,0) 50%,rgba(5,8,5,.66))} #title p{color:var(--ink)} #note{top:21%;max-width:540px} #title .row{gap:12px} #title .row .alt{min-height:46px;padding:0 20px;font-size:16px} #title p{max-width:560px}}
+@media (max-width:600px){#foe{top:168px} #note{top:30%}}
+@media (max-height:480px){#hud{top:12px;width:min(300px,42vw)} #joy{width:116px;height:116px} .page{align-content:center;background:linear-gradient(90deg,rgba(5,8,5,.86),transparent 75%)} #spark{left:auto;right:max(20px,env(safe-area-inset-right));transform:none;width:min(300px,42vw)} #line{min-height:0;font-size:17px} #foe{top:50px} #note{top:auto;bottom:18px;max-width:min(300px,40vw)} #items .it img{width:68px;height:68px} #act{min-height:56px} #strike{min-height:56px} #hint{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="ගල් ගුහාව, 3D කැලෑ game එක"></canvas>
+<div id="app" data-mode="load">
+  <div id="red"></div>
+  <div id="hud">
+    <p id="goal"></p>
+    <div id="night" hidden><span id="clock">රෑ 8.30</span><i><b id="fuel"></b></i></div>
+    <ul id="bag" hidden><li>දර<b id="n_wood">0</b></li><li>කොළ<b id="n_leaf">0</b></li><li>ගිනි ගල්<b id="n_flint">0</b></li><li hidden>ලාටු<b id="n_sap">0</b></li></ul>
+  </div>
+  <div id="rad" role="button" tabindex="0" aria-label="Map එක ලොකුවට බලන්න"><canvas id="mm"></canvas><div id="bars"><i id="b_hp" title="ජීවය"><b id="hp"></b></i><i id="b_st" title="හුස්ම"><b id="sta"></b></i></div></div>
+  <div id="top"><button id="pack" aria-label="බෑග් එක බලන්න"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4.8A1.8 1.8 0 0 1 10.8 3h2.4A1.8 1.8 0 0 1 15 4.8V6M5.5 20.5v-9A5.5 5.5 0 0 1 11 6h2a5.5 5.5 0 0 1 5.5 5.5v9zM8.5 20.5V15h7v5.5M9 10.5h6"/></svg><span id="packn"></span></button><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button><button id="snd" aria-pressed="false" aria-label="සද්දේ නවත්තන්න"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+  <div id="mark"><span id="mt"></span></div>
+  <p id="note" role="status"></p>
+  <div id="joy" role="application" aria-label="Joystick. Keyboard එකේ W A S D වලිනුත් ඇවිදින්න පුළුවන්."><div id="knob"></div></div>
+  <div id="foe" hidden><span id="foen">වල් ඌරා</span><i><b id="foeb"></b></i></div>
+  <i class="aw"><b></b></i><i class="aw"><b></b></i><i class="aw"><b></b></i>
+  <div id="threat"><i></i></div>
+  <div id="warn">පනින්න!</div>
+  <div id="btns"><button id="act">.</button><button id="kick">පයින් ගහන්න<kbd>V</kbd></button><button id="guard">වළක්වන්න<kbd>R click</kbd></button><button id="jump">පනින්න<kbd>Space</kbd></button><button id="sapb">ලාටු දාන්න<kbd>R</kbd></button><button id="eat">කන්න<kbd>F</kbd></button><button id="stone">ගලක් විසි කරන්න<kbd>Q</kbd></button><button id="snk" aria-pressed="false">හොරෙන් යන්න<kbd>C</kbd></button><button id="run" aria-pressed="false">හයියෙන්<kbd>Shift</kbd></button></div>
+  <div id="spark"><p id="hint">කහ පාට තැනට ආවම ගහන්න</p><div id="dots"><i></i><i></i><i></i><i></i></div><div id="rail"><div id="zone"></div><div id="needle"></div></div><button id="strike" class="big">ගහන්න</button></div>
+  <div id="sub"><span id="who"></span><p id="line"></p><span id="tap">ඉස්සරහට යන්න touch කරන්න</span></div>
+  <div id="o_map" class="ov" hidden><div class="ovh"><h2>කැලේ</h2><p id="bmg"></p><button data-x>වහන්න<kbd>M</kbd></button></div><canvas id="bm"></canvas></div>
+  <div id="o_bag" class="ov" hidden><div class="ovh"><h2>බෑග් එක</h2><p>පලතුරක් තෝරලා කන්න පුළුවන්.</p><button data-x>වහන්න<kbd>I</kbd></button></div><div id="items"></div></div>
+  <div id="fps" hidden></div>
+  <div id="o_set" class="ov" hidden><div class="ovh"><h2>Settings</h2><p></p><button data-x>දිගටම යන්න<kbd>Esc</kbd></button></div><div id="opts"><section id="menuS" hidden><div class="seg"><button id="tomenu">Main menu එකට</button><button id="toquit">Game එකෙන් අයින් වෙන්න</button></div><p id="saved">අන්තිමට save වුණ තැන ඉඳන් ආයේ යන්න පුළුවන්.</p></section><section><h3>Graphics</h3><div class="seg" id="gq"><button data-q="-1">Auto</button><button data-q="0">Low</button><button data-q="1">Medium</button><button data-q="2">High</button><button data-q="3">Ultra</button></div><p id="gqn"></p></section><section class="kb"><h3>Anti-aliasing</h3><div class="seg" data-o="taa"><button data-v="1">On</button><button data-v="0">Off</button></div><p>දාර කැඩෙන්නේ නැතුව සුමටව පේනවා.</p></section><section class="kb"><h3>Sharpness</h3><div class="seg" data-o="sharp"><button data-v="0.25">මෘදු</button><button data-v="0.62">සාමාන්‍ය</button><button data-v="1">තියුණු</button></div></section><section class="kb"><h3>Resolution</h3><div class="seg" data-o="scale"><button data-v="0.67">67%</button><button data-v="0.8">80%</button><button data-v="1">100%</button><button data-v="1.25">125%</button></div><p id="ren"></p></section><section id="fsS"><h3>Full screen</h3><div class="seg" data-o="full"><button data-v="1">On</button><button data-v="0">Off</button></div></section><section class="kb"><h3>FPS පෙන්වන්න</h3><div class="seg" data-o="fps"><button data-v="1">On</button><button data-v="0">Off</button></div></section><section><h3>සද්දය</h3><div class="seg" data-o="vol"><button data-v="0">Off</button><button data-v="0.35">අඩු</button><button data-v="0.7">මැදිහත්</button><button data-v="1">වැඩි</button></div></section><section><h3>කටහඬ</h3><div class="seg" data-o="voice"><button data-v="0">Off</button><button data-v="0.6">අඩු</button><button data-v="1">සාමාන්‍ය</button><button data-v="1.6">වැඩි</button></div></section><section><h3>Subtitles</h3><div class="seg" data-o="subs"><button data-v="1">On</button><button data-v="0">Off</button></div></section><section class="kb"><h3>Mouse එකේ වේගය</h3><div class="seg" data-o="mouse"><button data-v="0.6">හෙමින්</button><button data-v="1">සාමාන්‍ය</button><button data-v="1.6">වේගෙන්</button></div></section><section class="kb"><h3>Keyboard එක</h3><dl id="keys"><dt>W A S D</dt><dd>යන්න</dd><dt>Shift</dt><dd>හයියෙන් දුවන්න (තත්පර 20යි)</dd><dt>X</dt><dd>දුවනවා / ඇවිදිනවා මාරු කරන්න</dd><dt>E</dt><dd>ගන්න, හදන්න</dd><dt>F</dt><dd>පලතුරක් කන්න</dd><dt>Mouse</dt><dd>වටේ බලන්න, ගහන්න</dd><dt>Right click</dt><dd>ගහනකොට වළක්වන්න</dd><dt>V</dt><dd>පයින් ගහන්න</dd><dt>Space</dt><dd>පැත්තට පනින්න</dd><dt>C / Q</dt><dd>හොරෙන් යන්න / ගලක් විසි කරන්න</dd><dt>M / I</dt><dd>Map එක / බෑග් එක</dd><dt>Esc</dt><dd>නවත්තලා Settings බලන්න</dd><dt class="ap" hidden>F11</dt><dd class="ap" hidden>Full screen</dd></dl></section><section class="kb"><h3>Controller එක</h3><dl id="padk"><dt>L stick</dt><dd>යන්න</dd><dt>R stick</dt><dd>වටේ බලන්න</dd><dt>RB / L3</dt><dd>හයියෙන් දුවන්න</dd><dt>A</dt><dd>ගන්න, හදන්න</dd><dt>X / RT</dt><dd>ගහන්න</dd><dt>B</dt><dd>පැත්තට පනින්න</dd><dt>LT</dt><dd>වළක්වන්න / ගලක් විසි කරන්න</dd><dt>Y</dt><dd>පලතුරක් කන්න</dd><dt>LB / R3</dt><dd>හොරෙන් යන්න / පයින් ගහන්න</dd><dt>Back / ▲</dt><dd>Map එක / බෑග් එක</dd><dt>Start</dt><dd>නවත්තලා Settings බලන්න</dd></dl></section><p id="ver" hidden></p></div></div>
+  <div id="title" class="page" hidden><h1>ගල් ගුහාව</h1><p>නෙත්මිව හිර කරලා තියෙන්නේ කැලේ මැද පරණ ගුහාවක. එයාව බේරගන්න යන්නේ කසුන් විතරයි.</p><div class="row"><button id="cont" class="big" hidden>දිගටම යන්න</button><button id="go" class="big">පටන් ගන්න</button><i class="br"></i><button id="two" class="big alt">2 කොටස: වල් ඌරා</button><button id="three" class="big alt">3 කොටස: කොටියා</button><button id="four" class="big alt">4 කොටස: කඳවුර</button><button id="five" class="big alt">5 කොටස: ගල් ගුහාව</button><i class="br"></i><button id="tset" class="big alt" hidden>Settings</button><button id="quit" class="big alt" hidden>අයින් වෙන්න</button></div></div>
+  <div id="dead" class="page" hidden><h2>කසුන්ට බැරි වුණා</h2><p id="why"></p><div class="row"><button id="again" class="big">ආයෙත් උත්සාහ කරන්න</button></div></div>
+  <div id="end" class="page" hidden><h2 id="eh"></h2><p id="st"></p><p id="en"></p><div class="row"><button id="nextc" class="big">ඊළඟ කොටසට</button><button id="replay" class="big">මුල ඉඳන් යන්න</button></div></div>
+</div>
+<div id="load"><h1>ගල් ගුහාව</h1><b id="msg">කැලේට යනවා</b><div id="track"><div id="fill"></div></div><span id="pct">0%</span></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
